@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type sheets</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23005672'/%3E%3Cpath d='M7 22h18M7 18v8M25 18v8' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M9 22l3-2v4zM23 22l-3-2v4z' fill='%23fff'/%3E%3Cpath d='M10 6h12v4H10z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/types.css">
+</head>
+<body class="types-page">
+
+<header class="masthead">
+  <div class="masthead-inner wrap">
+    <div class="mh-cell mh-left">
+      <a class="mh-link" href="/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>Back to the check</a>
+    </div>
+    <h1>Support Take-off</h1>
+    <div class="mh-cell mh-right" id="pdf-links"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro types-intro">
+    <h2 id="t-title">Type sheets</h2>
+    <p id="t-sub" aria-live="polite">Reading the type sheets…</p>
+    <div class="segmented" role="radiogroup" aria-label="Type sheet">
+      <button type="button" role="radio" aria-checked="true" data-sheet="internal">Internal</button>
+      <button type="button" role="radio" aria-checked="false" data-sheet="external">External</button>
+      <button type="button" role="radio" aria-checked="false" data-sheet="both">Both</button>
+    </div>
+  </section>
+
+  <div id="t-body" hidden>
+    <div class="filters type-filters" role="tablist" aria-label="Show">
+      <button type="button" role="tab" data-filter="all" aria-selected="true"><span class="count"></span>All types</button>
+      <button type="button" role="tab" data-filter="auto" aria-selected="false"><span class="count"></span>Measured automatically</button>
+      <button type="button" role="tab" data-filter="hand" aria-selected="false"><span class="count"></span>Done by hand</button>
+    </div>
+
+    <div class="search">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+      <input type="search" id="t-search" placeholder="Find a type number" aria-label="Find a type number" inputmode="numeric" autocomplete="off">
+    </div>
+
+    <div id="catalogue"></div>
+    <p class="no-rows" id="t-none" hidden>No types here.</p>
+  </div>
+
+  <section class="types-empty" id="t-empty" hidden>
+    <p id="t-empty-text"></p>
+    <a class="primary" href="/">Go to the check page</a>
+  </section>
+</main>
+
+<dialog class="detail type-view" id="viewer" aria-labelledby="v-title">
+  <div class="detail-head">
+    <h2 id="v-title" tabindex="-1"></h2>
+    <p class="verdict" id="v-sub"></p>
+    <button type="button" class="icon" id="v-close" aria-label="Close">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+    </button>
+  </div>
+  <div class="figures view-figures" id="v-figures"></div>
+  <div class="detail-foot view-foot">
+    <button type="button" class="btn" id="v-prev"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>Previous type</button>
+    <button type="button" class="btn" id="v-next">Next type<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+
+<script src="/static/types.js"></script>
+</body>
+</html>

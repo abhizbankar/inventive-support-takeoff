@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tag – Support Take-off</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23005672'/%3E%3Cpath d='M7 22h18M7 18v8M25 18v8' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M9 22l3-2v4zM23 22l-3-2v4z' fill='%23fff'/%3E%3Cpath d='M10 6h12v4H10z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/review.css">
+<link rel="stylesheet" href="/static/tag.css">
+</head>
+<body class="review-page tag-page">
+
+<header class="rp-head">
+  <div class="rp-head-inner">
+    <p class="tg-list" id="t-list"></p>
+    <div class="rp-title">
+      <h1 id="t-tag">Loading…</h1>
+      <p class="verdict" id="t-verdict"></p>
+    </div>
+    <p class="tg-count" id="t-count"></p>
+  </div>
+</header>
+
+<main class="tg-main">
+  <div class="dims tg-dims" id="t-dims"></div>
+  <div class="tg-panes" id="t-panes"></div>
+  <p class="zoom-hint" id="t-hint" hidden>Scroll on a picture to zoom · drag to move · double-click to fit · ← → for the previous or next tag</p>
+  <details class="how tg-how" id="t-how" hidden>
+    <summary>How it was checked</summary>
+    <div class="how-body" id="t-how-body"></div>
+  </details>
+</main>
+
+<footer class="rp-foot">
+  <div class="rp-foot-inner">
+    <button type="button" class="btn" id="t-prev"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>Previous tag</button>
+    <button type="button" class="primary" id="t-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3.5h5.5V9M16.5 3.5L9 11M14 12v4.5H3.5V6H8"/></svg>Open drawing</button>
+    <button type="button" class="btn" id="t-next">Next tag<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+<script src="/static/zoom.js"></script>
+<script src="/static/tagview.js"></script>
+<script src="/static/tag.js"></script>
+</body>
+</html>
