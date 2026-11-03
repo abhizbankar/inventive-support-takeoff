@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Take-off</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23005672'/%3E%3Cpath d='M7 22h18M7 18v8M25 18v8' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M9 22l3-2v4zM23 22l-3-2v4z' fill='%23fff'/%3E%3Cpath d='M10 6h12v4H10z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner wrap">
+    <div class="mh-cell mh-left">
+      <span class="mh-label">Project</span>
+      <span class="mh-value" id="project">Not set yet</span>
+    </div>
+    <h1>Support Take-off</h1>
+    <div class="mh-cell mh-right">
+      <span class="mh-label">Drawing reader</span>
+      <span class="mh-value" id="console">Checking…</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro" id="intro">
+    <h2>Measure support drawings against the type sheet</h2>
+    <p>Each drawing is matched to its type on the sheet and its sides are measured in mm for the client report. Drawings that don't match the sheet exactly are left for manual work.</p>
+  </section>
+
+  <section class="steps" id="steps" aria-label="Files to check">
+    <div class="step" id="step-pdf">
+      <span class="step-no" aria-hidden="true">1</span>
+      <h3>Type sheet</h3>
+      <div class="segmented" role="radiogroup" aria-label="Support class">
+        <button type="button" role="radio" aria-checked="true" data-class="both">Both</button>
+        <button type="button" role="radio" aria-checked="false" data-class="internal">Internal</button>
+        <button type="button" role="radio" aria-checked="false" data-class="external">External</button>
+      </div>
+      <p class="step-what" id="pdf-what" hidden>Each drawing is checked against both sheets; the one its type fits is used</p>
+      <div class="step-short"><small id="pdf-short-label">Internal type sheet</small><span id="pdf-short">No PDF loaded</span></div>
+      <div class="step-foot">
+        <div class="step-file"><p id="pdf-file">No PDF loaded</p><button type="button" class="file-x" id="remove-pdf" aria-label="Remove the type sheet" title="Remove the type sheet" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></button></div>
+        <label class="pick" id="pdf-pick"><input type="file" id="pdf-input" accept=".pdf"><span class="btn" id="pdf-btn">Choose PDF</span></label>
+        <div class="pick-pair" id="pdf-pair" hidden>
+          <label class="pick"><input type="file" class="pdf-input-class" data-class="internal" accept=".pdf"><span class="btn" id="pdf-btn-internal">Internal PDF</span></label>
+          <label class="pick"><input type="file" class="pdf-input-class" data-class="external" accept=".pdf"><span class="btn" id="pdf-btn-external">External PDF</span></label>
+        </div>
+        <div class="step-more"><a class="link" id="show-types" href="/types" target="_blank" rel="noopener" hidden>View the types</a></div>
+        <button type="button" class="link only-compact" id="switch-class">Switch to External</button>
+      </div>
+    </div>
+
+    <div class="step" id="step-client">
+      <span class="step-no" aria-hidden="true">2</span>
+      <h3>Client list</h3>
+      <p class="step-what">The Excel list of tag numbers and their types</p>
+      <div class="step-short"><small>Client list</small><span id="client-short">No list chosen</span></div>
+      <div class="step-foot">
+        <div class="step-file"><p id="client-file">No list chosen</p><button type="button" class="file-x" id="remove-client" aria-label="Remove the client list" title="Remove the client list" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></button></div>
+        <label class="pick"><input type="file" id="client-input" accept=".xlsx,.xlsm"><span class="btn" id="client-btn">Choose Excel</span></label>
+        <div class="step-more only-full"></div>
+        <div class="step-note" id="client-note" role="status" hidden>
+          <p id="client-note-text"></p>
+          <button type="button" class="link" id="client-template" hidden>Download the list with a Sheet column to fill in</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="step" id="step-dwg">
+      <span class="step-no" aria-hidden="true">3</span>
+      <h3>Drawings</h3>
+      <p class="step-what">The folder of support DWGs, one per tag</p>
+      <div class="step-short"><small>Drawings</small><span id="dwg-short">No folder chosen</span></div>
+      <div class="step-foot">
+        <div class="step-file"><p id="dwg-file">No folder chosen</p><button type="button" class="file-x" id="remove-dwg" aria-label="Remove the drawings" title="Remove the drawings" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></button></div>
+        <label class="pick"><input type="file" id="dwg-input" webkitdirectory multiple><span class="btn" id="dwg-btn">Choose folder</span></label>
+        <div class="step-more only-full"><label class="pick"><input type="file" id="dwg-files-input" accept=".dwg" multiple><span class="link">or choose single files</span></label></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="span is-idle" id="span" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Drawings checked">
+    <div class="span-line"><div class="span-fill" id="span-fill"></div></div>
+    <span class="span-text" id="span-text" aria-live="polite">Choose the files</span>
+  </div>
+
+  <div class="run-row">
+    <button type="button" class="primary" id="run" disabled>Run check</button>
+    <div class="existing">
+      <label class="pick"><input type="file" id="existing-input" accept=".xlsx,.ods"><span class="link" id="existing-link">Add to an existing report</span></label>
+      <span class="existing-file" id="existing-file" hidden></span>
+      <button type="button" class="link" id="clear-existing" hidden>Remove</button>
+      <button type="button" class="link" id="clear-all" hidden>Clear all</button>
+    </div>
+  </div>
+
+  <div id="results" hidden>
+    <section class="outcome">
+      <p class="summary" id="summary" aria-live="polite"></p>
+      <p class="subsummary" id="subsummary"></p>
+      <div class="wrong-sheet" id="wrong-sheet" hidden>
+        <p id="wrong-sheet-text"></p>
+        <button type="button" class="primary" id="wrong-sheet-fix"></button>
+      </div>
+    </section>
+
+    <div class="outcome-row">
+    <section class="review-panel" id="review-panel" aria-labelledby="review-title" hidden>
+      <h2 id="review-title">Tags to check</h2>
+      <p class="review-lead" id="review-lead"></p>
+      <div class="review-groups" id="review-groups"></div>
+    </section>
+
+    <section class="deliver" id="download" aria-labelledby="deliver-title" hidden>
+      <h2 id="deliver-title">Client report</h2>
+      <div id="dl-single">
+        <label class="report-name"><span>Report name</span><input id="report-name" type="text" spellcheck="false" autocomplete="off"></label>
+        <div class="dl-buttons">
+          <button type="button" class="primary dl" data-kind="xlsx">Download Excel</button>
+          <button type="button" class="btn dl" data-kind="ods">Download .ods</button>
+        </div>
+      </div>
+      <div class="dl-both" id="dl-both" hidden>
+        <div class="dl-col">
+          <label class="report-name"><span>Internal report name</span><input id="report-name-internal" class="report-input" data-sheet="internal" type="text" spellcheck="false" autocomplete="off"></label>
+          <div class="dl-buttons">
+            <button type="button" class="primary dl" data-kind="xlsx" data-sheet="internal">Internal Excel</button>
+            <button type="button" class="btn dl" data-kind="ods" data-sheet="internal">Internal .ods</button>
+          </div>
+        </div>
+        <div class="dl-col">
+          <label class="report-name"><span>External report name</span><input id="report-name-external" class="report-input" data-sheet="external" type="text" spellcheck="false" autocomplete="off"></label>
+          <div class="dl-buttons">
+            <button type="button" class="primary dl" data-kind="xlsx" data-sheet="external">External Excel</button>
+            <button type="button" class="btn dl" data-kind="ods" data-sheet="external">External .ods</button>
+          </div>
+        </div>
+      </div>
+      <div class="dl-extra"><button type="button" class="link dl" data-kind="client">Download the client list with comments</button></div>
+      <p class="dl-note" id="dl-note"></p>
+    </section>
+    </div>
+
+    <div id="toolbar">
+      <div class="filters" role="tablist" aria-label="Show">
+        <button type="button" role="tab" data-filter="all" aria-selected="true"><span class="count"></span>All counted</button>
+        <button type="button" role="tab" data-filter="measured" aria-selected="false"><span class="count"></span>Measured</button>
+        <button type="button" role="tab" data-filter="mismatch" aria-selected="false"><span class="count"></span>Type mismatch</button>
+        <button type="button" role="tab" data-filter="manual" aria-selected="false"><span class="count"></span>Manual work</button>
+        <button type="button" role="tab" data-filter="nodwg" aria-selected="false"><span class="count"></span>No drawing</button>
+        <button type="button" role="tab" data-filter="fixed" aria-selected="false"><span class="count"></span>Fixed in review</button>
+        <button type="button" role="tab" data-filter="skipped" aria-selected="false"><span class="count"></span>Unique, not counted</button>
+      </div>
+      <div class="search">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+        <input type="search" id="search" placeholder="Find a tag" aria-label="Find a tag">
+      </div>
+    </div>
+
+    <div class="table-panel" id="table-wrap">
+      <table class="grid" id="grid">
+        <thead><tr id="grid-head"></tr></thead>
+        <tbody id="grid-body"></tbody>
+      </table>
+      <p class="no-rows" id="no-rows" hidden>No tags here.</p>
+    </div>
+    <nav class="pager" id="pager" aria-label="Pages of tags" hidden>
+      <button type="button" class="btn" id="pager-prev"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>Previous</button>
+      <span class="pager-text" id="pager-text" aria-live="polite"></span>
+      <button type="button" class="btn" id="pager-next">Next<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+      <label class="pager-size"><span>Rows per page</span>
+        <select id="pager-size"><option value="50" selected>50</option><option value="100">100</option><option value="250">250</option><option value="0">All</option></select></label>
+    </nav>
+  </div>
+</main>
+
+<dialog class="detail" id="detail" aria-labelledby="d-tag">
+  <div class="detail-head">
+    <h2 id="d-tag" tabindex="-1"></h2>
+    <p class="verdict" id="d-verdict"></p>
+    <p class="d-file" id="d-file"></p>
+    <button type="button" class="btn d-window" id="d-window" title="Check the tags one by one in a window of their own, side by side and full size"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3.5h5.5V9M16.5 3.5L9 11M14 12v4.5H3.5V6H8"/></svg>Open in its own window</button>
+    <button type="button" class="icon" id="d-close" aria-label="Close">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+    </button>
+  </div>
+  <div class="dims" id="d-dims"></div>
+  <div class="figures" id="d-figures"></div>
+  <details class="how" id="d-how">
+    <summary>How it was checked</summary>
+    <div class="how-body" id="d-how-body"></div>
+  </details>
+  <div class="detail-foot">
+    <button type="button" class="btn" id="d-prev"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>Previous tag</button>
+    <button type="button" class="primary" id="d-open"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M11 3.5h5.5V9M16.5 3.5L9 11M14 12v4.5H3.5V6H8"/></svg>Open drawing</button>
+    <button type="button" class="btn" id="d-next">Next tag<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+  </div>
+</dialog>
+
+<dialog class="confirm" id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <h2 id="confirm-title"></h2>
+  <p id="confirm-text"></p>
+  <div class="confirm-buttons">
+    <button type="button" class="btn" id="confirm-cancel">Cancel</button>
+    <button type="button" class="primary danger" id="confirm-ok"></button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+
+<script src="/static/zoom.js"></script>
+<script src="/static/tagview.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+/* Mark the sides: the type sheet and the drawing side by side, as big as the screen allows (mark.js).
+   It borrows AutoCAD's own vocabulary: hollow square snap markers on the points, a command line under the
+   drawing, and the side's value typed in beside the dimension (dynamic input). Red stays for dimensions. */
+
+.mk, body.marking .rp-head {
+  --mk-snap: #f2c230;         /* AutoCAD's snap-marker yellow: the point under the cursor, the points picked */
+  --mk-set: #5fd394;          /* a side marked on this drawing */
+  --mk-peek: #8fd3ff;         /* the tool's own measurement, while a letter is pointed at */
+  --mk-hi: #f2a900;           /* a letter lit on the type sheet */
+  --mk-cmd: #1a1f25;
+}
+
+/* ---------- one header: the tag being marked takes the title's place ---------- */
+.rp-head-inner > .rp-back { grid-column: 1; grid-row: 1; }
+.rp-head-inner > .rp-title, .rp-head-inner > .mk-head { grid-column: 2; grid-row: 1; }
+.rp-head-inner > .rp-modes { grid-column: 3; grid-row: 1; }
+.mk-head { display: none; align-items: center; justify-content: center; gap: 16px; }
+body.marking .rp-title { display: none; }
+body.marking .mk-head { display: flex; }
+.mk-head .btn { min-width: 48px; min-height: 48px; padding: 0 10px; }
+.mk-head svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.mk-tag { display: grid; min-width: 260px; text-align: center; line-height: 1.25; }
+.mk-tag strong { font-size: 1.55rem; font-weight: 800; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.mk-tag span { color: var(--ink-2); font-size: .92rem; }
+
+body.marking .rp-main { max-width: none; padding: 14px 20px 0; }
+
+/* ---------- the two panes ---------- */
+.mk-panes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; height: 70vh; min-height: 420px; }
+.mk-pane { position: relative; overflow: hidden; border-radius: var(--radius); }
+.mk-pdf { display: flex; align-items: center; justify-content: center; border: 1px solid var(--rule); background: #fff; }
+.mk-pdf > svg { width: 100%; height: 100%; }
+.mk-pdf .msg { color: var(--ink-2); }
+.mk-pane.mk-dwg { display: flex; flex-direction: column; background: var(--ms-bg); }
+svg.mk-dwg { display: block; flex: 1; min-height: 0; width: 100%; cursor: crosshair; user-select: none; touch-action: none; }
+svg.mk-dwg.panning { cursor: grabbing; }
+
+/* sheet highlight: one letter's dimension, the rest of the sheet dimmed */
+.mk-hl { display: none; }
+.mk-hl.on { display: inline; }
+.mk-hl line { stroke: var(--mk-hi); stroke-linecap: round; }
+.mk-hl rect { fill: rgb(242 169 0 / 18%); stroke: var(--mk-hi); }
+.mk-dim { fill: #fff; opacity: 0; pointer-events: none; transition: opacity .12s; }
+.mk-dim.on { opacity: .55; }
+
+/* ---------- the drawing ---------- */
+.mk-frame { fill: none; stroke: var(--ms-faint); stroke-dasharray: 4 4; }
+.mk-title { fill: var(--ms-line); text-anchor: middle; letter-spacing: .04em; }
+.mk-member { fill: none; stroke: var(--ms-member); }
+.mk-part { fill: none; stroke: var(--ms-line); opacity: .75; }
+/* points: hollow squares, as AutoCAD marks an endpoint snap */
+.mk-pt { fill: none; stroke: var(--ms-line); opacity: .85; }
+.mk-pt.off { opacity: .18; }
+.mk-pt.hover { stroke: var(--mk-snap); opacity: 1; }
+.mk-pt.sel { fill: var(--mk-snap); stroke: var(--mk-snap); opacity: 1; }
+.mk-len line, .mk-len path { stroke: var(--mk-snap); fill: none; }
+.mk-len text { fill: var(--mk-snap); font-weight: 700; text-anchor: middle; }
+.mk-len.set line, .mk-len.set path { stroke: var(--side, var(--mk-set)); }
+.mk-len.set text { fill: var(--side, var(--mk-set)); paint-order: stroke; stroke: var(--ms-bg); stroke-width: 4px; }
+.mk-len .mk-end { fill: var(--side); stroke: var(--ms-bg); stroke-width: 1.5px; }
+.mk-len rect.mk-label-back { fill: var(--ms-bg); stroke: var(--side); }
+.mk-len.peek line, .mk-len.peek path { stroke: var(--mk-peek); stroke-dasharray: 6 4; }
+.mk-len.peek text { fill: var(--mk-peek); }
+
+/* tools that act on the drawing, in its corner */
+/* the types the tag is said to be: one is chosen; the sheet and the values follow it */
+.mk-dwg-top { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 10px 0; }
+.mk-dwg-top .mk-tools { position: static; margin-left: auto; }
+.mk-typebar { display: flex; align-items: stretch; gap: 6px; min-width: 0; overflow-x: auto; }
+.mk-dwg-top .mk-tools button { white-space: nowrap; }
+.mk-typebar[hidden] { display: none; }
+.mk-typebar-l { align-self: center; padding: 0 6px; color: var(--ms-line); font-weight: 600; }
+.mk-typebar button { display: grid; justify-items: start; gap: 1px; flex: none; padding: 5px 12px; white-space: nowrap; border: 1.5px solid var(--ms-faint);
+  border-radius: var(--radius); background: transparent; color: var(--ms-line); font: inherit; text-align: left; cursor: pointer; }
+.mk-typebar button strong { font-size: 1.05rem; color: #fff; }
+.mk-typebar button small { font-size: .78rem; opacity: .85; }
+.mk-typebar button:hover { border-color: var(--ms-line); }
+.mk-typebar button[aria-checked="true"] { border-color: var(--mk-snap); background: var(--mk-snap); color: #1a1f25; }
+.mk-typebar button[aria-checked="true"] strong { color: #1a1f25; }
+
+.mk-tools { position: absolute; top: 10px; right: 10px; z-index: 2; display: flex; gap: 8px; }
+.mk-tools button, .mk-tools select { min-height: 38px; padding: 0 14px; border: 1px solid var(--ms-faint); border-radius: var(--radius);
+  background: rgb(34 40 48 / 88%); color: var(--ms-line); font: inherit; font-size: .92rem; cursor: pointer; }
+.mk-tools button:hover, .mk-tools select:hover { border-color: var(--ms-line); color: #fff; }
+.mk-tools select[hidden] { display: none; }
+
+/* the command line: what to do next, as AutoCAD prompts it */
+.mk-cmd { flex: none; display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 8px 16px;
+  border-top: 1px solid var(--ms-faint); background: var(--mk-cmd); color: var(--ms-line); font-size: 1rem; }
+.mk-cmd::before { content: ""; width: 8px; height: 8px; flex: none; border: 1.5px solid var(--mk-snap); }
+.mk-cmd b { color: #fff; font-weight: 700; }
+.mk-cmd kbd { padding: 0 6px; border: 1px solid var(--ms-faint); border-radius: 4px; background: var(--ms-bg); color: #fff;
+  font: inherit; font-size: .85rem; }
+
+/* the side's value, typed in beside the dimension */
+.mk-which { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px;
+  border: 1.5px solid var(--mk-snap); border-radius: var(--radius); background: var(--mk-cmd); color: #fff;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 45%); }
+.mk-which[hidden] { display: none; }
+.mk-which input { width: 52px; height: 52px; border: 0; border-radius: 4px; background: #fff; color: var(--dim);
+  font: inherit; font-size: 1.8rem; font-weight: 800; text-align: center; text-transform: uppercase; }
+.mk-which input:focus { outline: 2px solid var(--mk-snap); outline-offset: 2px; }
+.mk-which input::selection { background: rgb(242 194 48 / 45%); color: var(--dim); }
+.mk-which strong { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+.mk-eq, .mk-unit { color: var(--ms-line); }
+.mk-which.shake { animation: mk-shake .3s; }
+@keyframes mk-shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .mk-which.shake { animation: none; outline: 2px solid var(--dim); } }
+
+/* ---------- the letters, in the footer ---------- */
+.mk-letters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.mk-chip { display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: 12px; min-width: 132px;
+  padding: 6px 14px 5px; border: 2px solid var(--rule); border-radius: 8px; background: var(--sheet); color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer; }
+.mk-chip .l { grid-row: span 2; align-self: center; color: var(--dim); font-size: 1.75rem; font-weight: 800; line-height: 1; }
+.mk-chip .v { font-size: 1.12rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.mk-chip .s { color: var(--ok); font-size: .8rem; white-space: nowrap; }
+.mk-chip.check, .mk-chip.missing { border-color: var(--warn); background: var(--warn-soft); }
+.mk-chip.check .s, .mk-chip.missing .s { color: var(--warn); }
+/* "Confirm the rest": its pips fill as tags are confirmed as the tool measured them */
+.mk-rest { display: inline-flex; align-items: center; gap: 10px; }
+.mk-rest:disabled { opacity: 1; color: var(--ink-2); border-color: var(--rule); cursor: default; }
+.mk-rest.armed { background: var(--teal); color: #fff; }
+.mk-pips { display: inline-flex; gap: 4px; }
+.mk-pips span { width: 10px; height: 10px; border: 1.5px solid var(--teal); border-radius: 50%; }
+.mk-pips span.on { background: var(--teal); }
+
+.mk-chip.marked { border-color: var(--side, var(--ok)); box-shadow: inset 6px 0 0 var(--side, var(--ok)); }
+.mk-chip.marked .l { color: var(--ink); text-decoration: underline 4px var(--side, var(--ok)); text-underline-offset: 5px; }
+.mk-chip:hover, .mk-chip:focus-visible { border-color: var(--teal); }

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review – Support Take-off</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23005672'/%3E%3Cpath d='M7 22h18M7 18v8M25 18v8' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M9 22l3-2v4zM23 22l-3-2v4z' fill='%23fff'/%3E%3Cpath d='M10 6h12v4H10z' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preload" href="/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/review.css">
+<link rel="stylesheet" href="/static/mark.css">
+</head>
+<body class="review-page">
+
+<header class="rp-head">
+  <div class="rp-head-inner">
+    <a class="btn rp-back" href="/" id="rp-back"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>Results</a>
+    <div class="rp-title">
+      <h1 id="rp-title">Loading…</h1>
+      <p id="rp-why"></p>
+    </div>
+    <div class="mk-head">
+      <button type="button" class="btn" id="mk-prev" aria-label="Previous tag"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+      <div class="mk-tag"><strong id="mk-tag"></strong><span id="mk-count"></span></div>
+      <button type="button" class="btn" id="mk-next" aria-label="Next tag"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+    </div>
+    <div class="rp-modes" role="tablist" aria-label="What to do">
+      <button type="button" role="tab" id="tab-check" aria-selected="true">Check and confirm</button>
+      <button type="button" role="tab" id="tab-pick" aria-selected="false">Mark the sides</button>
+    </div>
+  </div>
+</header>
+
+<main class="rp-main">
+  <section id="mode-check" class="rp-check" aria-label="Check and confirm">
+    <figure class="figure rp-check-pdf">
+      <figcaption id="check-cap"></figcaption>
+      <div class="zoom paper" id="check-pdf"></div>
+      <p class="zoom-hint">Scroll to zoom · drag to move · double-click to fit</p>
+    </figure>
+    <div class="rv-list">
+      <div class="rv-tabs" id="rv-tabs" role="tablist" aria-label="Which tags" hidden></div>
+      <div class="rv-cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section id="mode-pick" class="rp-pick" aria-label="Pick the lengths" hidden>
+    <div class="rp-tagbar">
+      <button type="button" class="btn" id="tag-prev" aria-label="Previous tag"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+      <select id="tag-select" aria-label="Tag"></select>
+      <button type="button" class="btn" id="tag-next" aria-label="Next tag"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+      <button type="button" class="link" id="tag-cad">Open in CAD</button>
+    </div>
+    <div class="rp-panes">
+      <figure class="figure">
+        <figcaption id="pick-pdf-cap"></figcaption>
+        <div class="zoom paper" id="pick-pdf"></div>
+      </figure>
+      <figure class="figure">
+        <figcaption id="pick-dwg-cap"></figcaption>
+        <div class="zoom modelspace" id="pick-dwg"><span class="msg">Drawing…</span></div>
+      </figure>
+    </div>
+    <p class="zoom-hint">Both pictures: scroll to zoom · drag to move · double-click to fit</p>
+    <div class="rp-fit" id="fit" role="status"></div>
+    <div class="rp-deck">
+      <section class="rp-panel" id="lineup-panel" aria-labelledby="lineup-h">
+        <h2 id="lineup-h">How the drawing lies</h2>
+        <div class="rp-lineup" id="lineup"></div>
+      </section>
+      <section class="rp-panel" aria-labelledby="letters-h">
+        <h2 id="letters-h">Letters</h2>
+        <div class="rv-letters" id="letters" role="radiogroup" aria-label="Letter to place"></div>
+        <p class="rv-hint" id="hint"></p>
+      </section>
+    </div>
+    <section class="rp-lengths" aria-labelledby="lengths-h">
+      <h2 id="lengths-h">Lengths on the drawing</h2>
+      <div class="rv-offers" id="offers"></div>
+    </section>
+  </section>
+
+  <section id="mode-mark" class="mk" aria-label="Mark the sides" hidden>
+    <div class="mk-panes">
+      <div class="mk-pane mk-pdf zoom" id="mk-pdf"><span class="msg">Loading the type sheet…</span></div>
+      <div class="mk-pane mk-dwg" id="mk-dwg-box">
+        <div class="mk-dwg-top">
+          <div class="mk-typebar" id="mk-types" role="radiogroup" aria-label="Which type the drawing is" hidden></div>
+          <div class="mk-tools">
+            <button type="button" id="mk-cad">Open in CAD</button>
+            <button type="button" id="mk-adv" title="Line the drawing's views up with the sheet's by hand">Advanced</button>
+          </div>
+        </div>
+        <svg class="mk-dwg" id="mk-dwg" role="img" aria-label="The drawing: pick two points to measure a side"></svg>
+        <div class="mk-which" id="mk-which" hidden>
+          <input id="mk-letter" maxlength="1" autocomplete="off" spellcheck="false" aria-label="Which side is it">
+          <span class="mk-eq">=</span><strong id="mk-len"></strong><span class="mk-unit">mm</span>
+        </div>
+        <div class="mk-cmd" id="mk-ask" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rp-foot">
+  <div class="rp-foot-inner" id="foot-check">
+    <span class="rp-foot-left"><button type="button" class="btn" id="unique" hidden>Mark as unique</button>
+      <button type="button" class="link" id="forget" hidden></button></span>
+    <span class="rv-count" id="count"></span>
+    <button type="button" class="primary" id="confirm">Confirm into the report</button>
+  </div>
+  <div class="rp-foot-inner" id="foot-pick" hidden>
+    <span class="rp-foot-left"><button type="button" class="btn rp-back-mark" id="back-mark" title="Back to marking the sides (Esc)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg>Back to marking</button>
+      <button type="button" class="btn" id="clear">Back to the tool's way</button>
+      <button type="button" class="btn" id="apply-all" disabled>Apply to all tags like this</button></span>
+    <span class="rv-count" id="pick-count"></span>
+    <button type="button" class="primary" id="apply" disabled>Confirm and next</button>
+  </div>
+  <div class="rp-foot-inner" id="foot-mark" hidden>
+    <span class="rp-foot-left"><button type="button" class="btn" id="mk-unique">Mark unique</button>
+      <button type="button" class="btn mk-rest" id="mk-rest" disabled hidden></button></span>
+    <div class="mk-letters" id="mk-letters" aria-label="Sides"></div>
+    <button type="button" class="primary" id="mk-confirm">Confirm and next ⏎</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="alert" hidden></div>
+<script src="/static/zoom.js"></script>
+<script src="/static/review.js"></script>
+<script src="/static/mark.js"></script>
+</body>
+</html>

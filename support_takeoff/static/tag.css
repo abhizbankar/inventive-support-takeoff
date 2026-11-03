@@ -1,0 +1,50 @@
+/* One tag in a window of its own (tag.html): the drawing and the type sheet fill the window, side by side. */
+
+.tag-page { min-height: 100vh; display: flex; flex-direction: column; }
+
+.tg-list { justify-self: start; color: var(--ink-2); font-weight: 600; }
+
+.tg-count { justify-self: end; color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.tag-page .verdict { margin-top: 4px; font-size: 1rem; }
+
+.tg-main { flex: 1; display: flex; flex-direction: column; width: 100%; max-width: 2200px; margin: 0 auto; padding: 10px 28px 100px; }
+
+.tg-dims { padding-block: 6px 14px; }
+
+.tg-dims:empty { display: none; }
+
+/* the drawing wide on the left, the sheet's picture(s) on the right, as tall as the window allows */
+.tg-panes {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 20px;
+  min-height: 380px;
+  height: calc(100vh - 350px);   /* between the measured sides and the footer */
+}
+
+.tg-panes.is-one { grid-template-columns: minmax(0, 1fr); }
+
+.tg-panes.is-three > .figure.wide { grid-row: span 2; }
+
+.tg-panes .figure,
+.tg-panes .figure.wide,
+.tg-panes .figure.wide + .figure:last-child { display: flex; flex-direction: column; grid-column: auto; min-height: 0; width: auto; margin: 0; }
+
+.tg-panes .figure > .zoom,
+.tg-panes .figure.wide .modelspace { flex: 1; min-height: 0; height: auto; }
+
+.tg-panes .figure figcaption { margin-bottom: 8px; text-align: center; }
+
+.tg-empty { align-self: center; justify-self: center; color: var(--ink-2); font-size: 1.1rem; }
+
+.tag-page .zoom-hint { margin-top: 10px; text-align: center; }
+
+.tg-how { width: min(900px, 100%); margin: 18px auto 0; }
+
+@media (max-width: 1100px) {
+  .tg-list, .tg-count { justify-self: center; }
+  .tg-panes { grid-template-columns: minmax(0, 1fr); height: auto; grid-auto-rows: 480px; }
+  .tg-panes.is-three > .figure.wide { grid-row: auto; }
+}
