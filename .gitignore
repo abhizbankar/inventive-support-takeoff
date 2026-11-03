@@ -1,0 +1,17 @@
+# Rebuilt by start.bat on each PC
+.venv/
+__pycache__/
+*.pyc
+
+# Client data: drawings, sheets, results and taught fixes stay on this PC
+data/
+dist/
+review-pack/
+transfer/
+support_takeoff/tests/fixtures/
+Reference/
+*.dwg
+*.pdf
+*.xlsx
+*.ods
+
