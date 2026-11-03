@@ -38,6 +38,7 @@ Then load your files in the three panels: the type sheet PDF, the client list (E
 
 - [User guide](docs/user-guide.md): loading files, reading the results, reviewing held-back tags, downloads.
 - [How it works](docs/how-it-works.md): reading DWGs and type sheets, matching, measuring, and what is never guessed.
+- [Learnings](docs/learnings.md): the decisions that turned out right, and the traps hit along the way.
 
 ## Settings
 
