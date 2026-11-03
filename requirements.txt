@@ -4,3 +4,6 @@ python-multipart==0.0.32
 pymupdf==2.0
 openpyxl==3.1.5
 odfpy==1.4.1
+
+# for the tests
+httpx2==2.16.0
