@@ -63,4 +63,5 @@ What building this tool taught us: the decisions that turned out right, the trap
 
 - Run a second copy for testing on another port and data folder: set `SC_PORT=8799` and `SC_DATA_DIR` to a scratch folder, then start with `--no-browser`. There is no `--port` flag.
 - The server doesn't reload itself: restart it after changing Python code. Changes to `static/` only need a browser refresh.
+- Docs change in the same commit as the behaviour they describe, and new lessons go in this file when they're learned. `tests/test_docs.py` catches broken doc links and screenshots no doc uses.
 - Check UI changes in a real browser at laptop and desktop widths. Layouts that looked fine in code clipped labels, overflowed panes or hid buttons more than once.

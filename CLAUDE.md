@@ -39,6 +39,18 @@ Drawings, type sheets, client lists, results and taught rules belong to the clie
 - **Commits:** short, plain messages ("Add review page"). No AI attribution or co-author lines.
 - **Packaging:** don't rebuild the portable package (`tools/build_portable.py`) unless asked.
 
+## Keep the docs up to date
+
+Docs change in the same commit as the behaviour they describe. Never leave them for later:
+- `README.md`: what the tool does, setup, settings, project layout.
+- `docs/user-guide.md`: every screen, button and download a user sees.
+- `docs/how-it-works.md`: how drawings and sheets are read, matched and measured.
+- `docs/learnings.md`: add a decision that turned out right, a trap that was hit, or a user correction, as soon as it's learned. Remove lessons that are no longer true.
+- `docs/images/`: retake a screenshot when its screen changes visibly (real data, names redacted).
+- `CLAUDE.md`: the setup steps, the rules, and the gotchas below.
+
+Before each commit, check the diff against these files. `support_takeoff/tests/test_docs.py` fails when a doc links to a file or screenshot that doesn't exist.
+
 ## Gotchas learned the hard way
 
 - **accoreconsole:** don't end the script with `QUIT`, because the console hangs. TrueView blocks AutoLISP, `DXFOUT` and `SAVEAS`; `LIST` is all that's needed.
