@@ -27,4 +27,5 @@ Open work, so anyone can pick up the next feature. Remove what's finished and ad
 - After a 90° turn of the sheet, long labels can overlap the structure or run past the edge. The turned writing is redrawn in Arial.
 - CI can't see client data or read drawings, so it won't catch a measuring regression.
 - There is no linter or type checker set up.
+- `tools/take_screenshots.py` and `tools/evaluate_batch.py` were made path-neutral and compile, but haven't been run since. Expect small fixes on first use.
 - Commits made on Windows aren't signed.

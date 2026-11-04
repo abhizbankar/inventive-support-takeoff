@@ -97,7 +97,7 @@ The same command as CI. There is no linter or type checker set up yet.
 - Tests: `.venv\Scripts\python -m unittest discover -s support_takeoff/tests -t .`
 - One test: `.venv\Scripts\python -m unittest support_takeoff.tests.test_docs -v`
 
-With the sample job the whole run takes about 90 seconds. CI runs on Windows without client data or TrueView, so it can't prove anything about real drawings: run the sample job before trusting a change to reading or measuring.
+With the sample job the whole run takes about 2 minutes. Without it, 16 tests run in seconds and the 4 test files that need real files skip. CI runs on Windows without client data or TrueView, so it can't prove anything about real drawings: run the sample job before trusting a change to reading or measuring.
 
 `tests/test_docs.py` fails on broken doc links, unused screenshots, undated lessons and misnumbered decisions.
 
@@ -119,6 +119,7 @@ This is a private repo on GitHub. `main` is the working branch. Ask before every
 
 - **Page says no drawing reader:** install DWG TrueView, or set `SC_ACCORECONSOLE`.
 - **Tests skip:** expected without the sample job.
+- **`pip` fails with "No such file or directory" and a long path hint:** the clone's path is too long for Windows. Use a short one, such as `C:\dev\inventive-support-takeoff`.
 - **A batch of drawings reads slowly once, then quickly:** expected. Results are cached by file hash.
 - **Commit refused for `CLAUDE.md`:** the `.gitignore` opt-in lines were removed. Put `!CLAUDE.md` and `!.claude/` back.
 - **Port already in use:** the app opens the copy already running, or the next free port.
