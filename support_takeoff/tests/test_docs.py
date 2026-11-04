@@ -23,7 +23,7 @@ class DocsTest(unittest.TestCase):
 
     def test_every_screenshot_is_used(self):
         used = "".join(d.read_text(encoding="utf-8") for d in DOCS)
-        for image in sorted((ROOT / "docs" / "images").glob("*.png")):
+        for image in sorted((ROOT / "Screenshots").glob("*.png")):
             with self.subTest(image=image.name):
                 self.assertIn(image.name, used, f"{image.name} isn't shown in any doc: use it or remove it")
 
