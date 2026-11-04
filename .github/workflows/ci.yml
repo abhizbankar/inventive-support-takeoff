@@ -1,16 +1,27 @@
 name: CI
 
+# The checks in docs/DEVELOPMENT.md, on every push. Uses no secrets.
+
 on:
   push:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   tests:
+    # The tool only reads drawings on Windows, so the tests run there too.
     runs-on: windows-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version-file: .python-version
       - run: python -m pip install -r requirements.txt
