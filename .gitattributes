@@ -1,4 +1,19 @@
-* text=auto
+# Normalise line endings to LF in the repo and in checkouts
+* text=auto eol=lf
+
+# Batch files only run properly with Windows line endings
 *.bat text eol=crlf
+
+# Binary files
 *.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.woff binary
 *.woff2 binary
+*.dwg binary
+*.xlsx binary
+*.ods binary

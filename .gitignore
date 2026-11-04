@@ -1,9 +1,27 @@
-# Rebuilt by start.bat on each PC
+# Shared project notes and hooks are tracked; personal settings are not
+!CLAUDE.md
+!.claude/
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Secrets: only an example env file would be tracked
+.env
+.env.*
+!.env.example
+
+# Rebuilt on each PC
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
+.ruff_cache/
 
-# Client data: drawings, sheets, results and taught fixes stay on this PC
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+
+# Client data: drawings, sheets, results and taught fixes stay on the PC
 data/
 dist/
 review-pack/
@@ -14,4 +32,3 @@ Reference/
 *.pdf
 *.xlsx
 *.ods
-
