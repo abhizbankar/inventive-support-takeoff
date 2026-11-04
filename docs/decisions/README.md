@@ -20,3 +20,4 @@ Each file has three short sections:
 | [0008](0008-repo-carries-its-own-rules.md) | The repo carries its own rules |
 | [0009](0009-portable-package-later.md) | The portable package waits |
 | [0010](0010-keep-in-wsl-run-on-windows.md) | Keep the repo in WSL, run it on Windows (replaces where 0007 keeps it) |
+| [0011](0011-github-is-the-shared-copy.md) | GitHub is the shared copy (replaces where 0010 keeps it) |

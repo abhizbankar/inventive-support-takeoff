@@ -29,4 +29,4 @@ Open work, so anyone can pick up the next feature. Remove what's finished and ad
 - There is no linter or type checker set up.
 - The quick-mark design and plan were kept out of the repo. What they built is described in `docs/user-guide.md` and `docs/ARCHITECTURE.md`.
 - `tools/take_screenshots.py` and `tools/evaluate_batch.py` were made path-neutral and compile, but haven't been run since. Expect small fixes on first use.
-- Commits made on Windows aren't signed.
+- Commits made on a laptop with no signing key aren't signed.

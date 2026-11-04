@@ -2,25 +2,29 @@
 
 ## Where it lives
 
-The repo is kept in WSL, in `~/forge/inventive-support-takeoff`, and it reads drawings only on Windows ([why](decisions/0010-keep-in-wsl-run-on-windows.md)).
+The private GitHub repo is the shared copy, and it reads drawings only on Windows ([why](decisions/0011-github-is-the-shared-copy.md)).
 
-| Work | Where |
-| --- | --- |
-| Storing, pushing, docs, changes that need no drawings | WSL |
-| Reading real drawings, TrueView, `start.bat`, anything measured | A Windows clone, set up as below |
+| Copy | Where | Use |
+| --- | --- | --- |
+| Development clone | A Windows folder on the development laptop, set up as below | Changes, commits, pushes, reading real drawings |
+| WSL clone | `a path in WSL` on the personal laptop | Keeping up to date with `git pull` |
+| Run-only export | `D:\windows-forge\inventive-support-takeoff` on the personal laptop | Running the tool. It has no `.git`, so never commit from it |
 
-In WSL, from a fresh clone:
+In WSL, from a fresh clone. The global git setup supplies the identity, signing and hooks:
 
 ```bash
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-git config user.name "Abhinav Bankar"
-git config user.email "142757052+abhizbankar@users.noreply.github.com"
-git config core.hooksPath .claude/git-hooks
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements.txt
 .venv/bin/python -m unittest discover -s support_takeoff/tests -t .
 ```
 
-Sixteen tests pass and 4 test files skip, because the sample job isn't there. The app starts with `SC_PORT=8799 .venv/bin/python -m support_takeoff --no-browser`, but it can't read a drawing. Reaching Windows `accoreconsole.exe` from WSL hasn't been tried. Run the rest of this page's commands in PowerShell on Windows.
+Refresh the run-only export from the WSL clone after a pull. This leaves `data\` and `.venv\` alone, but a file removed from the repo stays until it's deleted by hand:
+
+```bash
+git archive main | tar -x -C /mnt/d/windows-forge/inventive-support-takeoff
+```
+
+Sixteen tests run: 12 pass and 4 skip, because the sample job isn't there. The app starts with `SC_PORT=8799 .venv/bin/python -m support_takeoff --no-browser`, but it can't read a drawing. Reaching Windows `accoreconsole.exe` from WSL hasn't been tried. Run the rest of this page's commands in PowerShell on Windows.
 
 ## Setup
 
@@ -133,7 +137,7 @@ For a change to the UI, check it in a real browser at 1366, 1536, 1920 and 2560 
 
 ## Publishing
 
-This is a private repo on GitHub. `main` is the working branch. Ask before every push. Commits made on Windows aren't signed ([why](decisions/0008-repo-carries-its-own-rules.md)).
+This is a private repo on GitHub. `main` is the working branch. Ask before every push. Commits made on a laptop with no signing key aren't signed ([why](decisions/0008-repo-carries-its-own-rules.md)).
 
 ## Troubleshooting
 

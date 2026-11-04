@@ -2,7 +2,7 @@
 
 Measures pipe-support drawings (DWG) against the client's type sheet (PDF) and writes the client report. A local FastAPI app with a plain JavaScript UI, used by engineers on Windows. Python 3.12.
 
-The repo is kept in WSL, but reading drawings needs Windows. See **Where it lives** in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+GitHub holds the shared copy, development happens on a separate laptop, and reading drawings needs Windows. See **Where it lives** in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 @docs/LESSONS.md
 
