@@ -1,0 +1,26 @@
+#!/bin/sh
+# Refuses to commit these, even after `git add -f`:
+# This repo runs on Windows, where no global hooks apply: see docs/DEVELOPMENT.md (core.hooksPath).
+#   - real .env files (.env.example, .env.sample and .env.template are fine)
+#   - personal Claude Code files: CLAUDE.local.md, .claude/settings.local.json
+#   - CLAUDE.md, .claude/ and .mcp.json in a repo that hasn't opted in to tracking them.
+#     A repo opts in by un-ignoring them in its own .gitignore (`!CLAUDE.md`, `!.claude/`),
+#     as this repo does.
+
+blocked=$(git diff --cached --name-only --diff-filter=ACMR | while IFS= read -r f; do
+	case "/$f" in
+	*/.env.example | */.env.sample | */.env.template) ;;
+	*/.env | */.env.* | */CLAUDE.local.md | */.claude/settings.local.json) echo "$f" ;;
+	*/CLAUDE.md | */.mcp.json | */.claude/*)
+		# Blocked while the ignore rules still exclude it, i.e. it was force-added.
+		if git check-ignore -q --no-index -- "$f"; then echo "$f"; fi ;;
+	esac
+done)
+
+if [ -n "$blocked" ]; then
+	echo "pre-commit: these files must not be committed:" >&2
+	echo "$blocked" | sed 's/^/  /' >&2
+	echo "Unstage them with: git restore --staged <file>" >&2
+	echo "To track CLAUDE.md and .claude/ in this repo, un-ignore them in its .gitignore." >&2
+	exit 1
+fi
