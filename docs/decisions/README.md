@@ -19,3 +19,4 @@ Each file has three short sections:
 | [0007](0007-windows-only-outside-forge.md) | Windows only, kept outside `~/forge` |
 | [0008](0008-repo-carries-its-own-rules.md) | The repo carries its own rules |
 | [0009](0009-portable-package-later.md) | The portable package waits |
+| [0010](0010-keep-in-wsl-run-on-windows.md) | Keep the repo in WSL, run it on Windows (replaces where 0007 keeps it) |

@@ -113,6 +113,10 @@ Worth knowing before changing the reader or the measuring:
 - **Parts.** A member is a closed 4-point polyline, with a 16-point end-on profile. Internal drawings use 41.3 mm strut. External ones use 50 and 100 mm members, some angles and some channels, so matching compares the end-on profile.
 - **Their own labels.** A DWG's red A, B and C dimensions are generic extents, not the sheet's letters. They are used only as a cross-check.
 - **Sheets.** The sheets are drafted by hand and aren't consistent: views named differently, turned 90°, plates drawn loosely, a member's outline cut where another crosses it. One sheet's FRONT can be the drawing's TOP.
+- **Which sheet.** Both sheets are loaded by default and the drawing decides Internal or External, so the client list needs no sheet column. On the sample job no drawing fit both sheets or the wrong one.
+- **Unique supports.** A drawing that matches no type is unique only if its tag isn't in the client list. A listed tag that matches nothing is a tool failure until proved otherwise: all of them in the samples were typical by the hand reports. So unlisted with no match is unique automatically, and listed with no match goes to review with a **Mark as unique** button.
+- **Rounding in hand reports.** Of 355 values where half-up and cutting off give different answers, 262 fit half-up and 186 fit cutting off. Every drawing uses the same dimension style, so this is human inconsistency, not a display setting.
+- **Folders aren't proof.** 11 external tags sat in a folder whose type differed from the hand report's type.
 - **Hand reports.** They mix half-up rounding with cutting off, carry typing slips, and sometimes swap A and B. Differences from them are a list of things to check, not errors.
 - **Client lists.** Tags marked `UNIQUE` are skipped. A tag that isn't listed and matches no type is unique. A listed tag that matches nothing goes to review, where it can be marked unique (`taught\unique.json`).
 

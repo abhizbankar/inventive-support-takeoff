@@ -1,6 +1,26 @@
 # Development
 
-Support Take-off runs on Windows only: it reads drawings through a Windows program. Keep the clone on a Windows drive, not inside Ubuntu ([why](decisions/0007-windows-only-outside-forge.md)). Use PowerShell for the commands below.
+## Where it lives
+
+The repo is kept in WSL, in `~/forge/inventive-support-takeoff`, and it reads drawings only on Windows ([why](decisions/0010-keep-in-wsl-run-on-windows.md)).
+
+| Work | Where |
+| --- | --- |
+| Storing, pushing, docs, changes that need no drawings | WSL |
+| Reading real drawings, TrueView, `start.bat`, anything measured | A Windows clone, set up as below |
+
+In WSL, from a fresh clone:
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+git config user.name "Abhinav Bankar"
+git config user.email "142757052+abhizbankar@users.noreply.github.com"
+git config core.hooksPath .claude/git-hooks
+.venv/bin/python -m unittest discover -s support_takeoff/tests -t .
+```
+
+Sixteen tests pass and 4 test files skip, because the sample job isn't there. The app starts with `SC_PORT=8799 .venv/bin/python -m support_takeoff --no-browser`, but it can't read a drawing. Reaching Windows `accoreconsole.exe` from WSL hasn't been tried. Run the rest of this page's commands in PowerShell on Windows.
 
 ## Setup
 
