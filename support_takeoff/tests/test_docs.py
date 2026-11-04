@@ -7,7 +7,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DOCS = [ROOT / "README.md", ROOT / "CLAUDE.md", *sorted((ROOT / "docs").glob("*.md"))]
+DOCS = [ROOT / "README.md", ROOT / "CLAUDE.md", *sorted((ROOT / "docs").glob("*.md")),
+        *sorted((ROOT / "docs" / "decisions").glob("*.md"))]
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
 
 
@@ -27,8 +28,22 @@ class DocsTest(unittest.TestCase):
                 self.assertIn(image.name, used, f"{image.name} isn't shown in any doc: use it or remove it")
 
     def test_the_docs_are_there(self):
-        for name in ("user-guide.md", "how-it-works.md", "learnings.md"):
+        for name in ("README.md", "ARCHITECTURE.md", "DEVELOPMENT.md", "LESSONS.md", "ROADMAP.md",
+                     "user-guide.md", "decisions/README.md"):
             self.assertTrue((ROOT / "docs" / name).is_file(), name)
+
+    def test_lessons_are_dated_and_short(self):
+        lines = (ROOT / "docs" / "LESSONS.md").read_text(encoding="utf-8").splitlines()
+        self.assertLessEqual(len(lines), 50, "LESSONS.md is over 50 lines: merge or drop some")
+        for line in (l for l in lines if l.startswith("- ")):
+            self.assertRegex(line, r"^- \d{4}-\d{2}-\d{2}: ", line)
+
+    def test_claude_md_imports_the_lessons(self):
+        self.assertIn("@docs/LESSONS.md", (ROOT / "CLAUDE.md").read_text(encoding="utf-8"))
+
+    def test_decisions_are_numbered_in_order(self):
+        names = sorted(p.name for p in (ROOT / "docs" / "decisions").glob("[0-9]*.md"))
+        self.assertEqual([n[:4] for n in names], [f"{i:04}" for i in range(1, len(names) + 1)])
 
 
 if __name__ == "__main__":

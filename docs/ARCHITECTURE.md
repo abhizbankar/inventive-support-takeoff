@@ -1,6 +1,47 @@
-# How it works
+# Architecture
+
+## Overview
+
+Support Take-off is a local web app. The engineer loads a type sheet PDF, a client list and a folder of DWGs. The tool reads each drawing's geometry, matches it to a type on the sheet, measures the type's letters, and writes the client report. What it can't prove is held back for review in the browser.
 
 The type sheet PDF supplies only the instructions: which types exist, what each looks like, and between which edges each letter is measured. Every length comes from the DWG. Nothing about any type is built into the code.
+
+## Components
+
+| Component | Responsibility | Lives in |
+| --- | --- | --- |
+| Server | Pages, API, jobs, downloads | `support_takeoff/app.py` |
+| Settings | Paths, tunables, finding the drawing reader | `support_takeoff/config.py` |
+| Drawing reader | Runs accoreconsole, caches and parses its `LIST` output | `support_takeoff/reader/` |
+| Drawing analysis | Views, members, joints, arranging views, measuring | `support_takeoff/analyze/` |
+| Sheet reader | A type's views, parts and red dimension lines from the PDF | `support_takeoff/sheet_reader.py` |
+| Type library | Builds and caches a sheet's types and pictures | `support_takeoff/type_library.py` |
+| Check | Matches one drawing to a type and measures it | `support_takeoff/check.py` |
+| Batch | A folder of drawings against a client list | `support_takeoff/batch.py`, `client_list.py` |
+| Review | Confirming, marking sides, taught rules | `support_takeoff/teach.py`, `mark.py` |
+| Report | Client report, QC sheet, commented client list | `support_takeoff/report.py` |
+| Drawing pictures | The SVGs of a drawing with its sides | `support_takeoff/preview.py` |
+| Pages | Start and results, type sheets, tag detail, review | `support_takeoff/static/` |
+
+## How a job flows
+
+1. `POST /api/library/{class}` stores a sheet and builds its type library once.
+2. `POST /api/jobs` takes the client list and drawings and starts a job. The page polls `GET /api/jobs/{id}`.
+3. `reader/console.py` reads each DWG, or takes it from the cache by hash. `list_parser.py` turns the text into entities.
+4. `check.py` uses `analyze/` to match and measure each tag against the library, and returns a `TagResult` with status, sides and notes.
+5. Anything not proved lands in `GET /api/jobs/{id}/review`, grouped by type and reason.
+6. The review page confirms, marks or re-types tags through `/confirm`, `/confirm-rest`, `/mark/{tag}`, `/teach` and `/unique`.
+7. `GET /api/jobs/{id}/download/{kind}` writes the report from the current results.
+
+## Pages
+
+| Page | Files | What it does |
+| --- | --- | --- |
+| `/` | `index.html`, `app.js`, `app.css` | Load files, run the check, results |
+| `/types` | `types.html`, `types.js`, `types.css` | The types on the sheets, and which are measured automatically |
+| `/tag` | `tag.html`, `tag.js`, `tag.css`, `tagview.js` | One tag's detail in its own window |
+| `/review` | `review.html`, `review.js`, `review.css`, `mark.js`, `mark.css` | Check and confirm, Mark the sides, Fixed by auto confirm |
+| All | `zoom.js` | Zoom and pan, and turning or mirroring the sheet |
 
 ## Reading the drawings
 
@@ -58,3 +99,21 @@ Everything is kept under `data\` (or `SC_DATA_DIR`):
 - `jobs\`: the files of each check.
 
 None of it is in the repo, because it is client data.
+
+## External services
+
+None at run time. The app talks only to `accoreconsole.exe` on the same PC and to the browser on `127.0.0.1`. The font is bundled in `static/fonts/`.
+
+## What real drawings look like
+
+Worth knowing before changing the reader or the measuring:
+
+- **Source.** The DWGs are exported from a 3D model by an in-house script fed a tag list. The script struggles to align orientation, so a drawing's TOP view isn't reliably the plan view.
+- **Views.** Each DWG has three views on their own layers (`PLAN VIEW`, `ELEVATION`, `SIDE VIEW`), at 1 unit = 10 mm.
+- **Parts.** A member is a closed 4-point polyline, with a 16-point end-on profile. Internal drawings use 41.3 mm strut. External ones use 50 and 100 mm members, some angles and some channels, so matching compares the end-on profile.
+- **Their own labels.** A DWG's red A, B and C dimensions are generic extents, not the sheet's letters. They are used only as a cross-check.
+- **Sheets.** The sheets are drafted by hand and aren't consistent: views named differently, turned 90°, plates drawn loosely, a member's outline cut where another crosses it. One sheet's FRONT can be the drawing's TOP.
+- **Hand reports.** They mix half-up rounding with cutting off, carry typing slips, and sometimes swap A and B. Differences from them are a list of things to check, not errors.
+- **Client lists.** Tags marked `UNIQUE` are skipped. A tag that isn't listed and matches no type is unique. A listed tag that matches nothing goes to review, where it can be marked unique (`taught\unique.json`).
+
+Why it is built this way: see [decisions/](decisions/README.md).
