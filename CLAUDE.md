@@ -2,6 +2,8 @@
 
 Measures pipe-support drawings (DWG) against the client's type sheet (PDF) and writes the client report. A local FastAPI app with a plain JavaScript UI, used by engineers on Windows. Python 3.12.
 
+The repo is kept in WSL, but reading drawings needs Windows. See **Where it lives** in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
 @docs/LESSONS.md
 
 ## Setup and checks
@@ -32,7 +34,7 @@ Measures pipe-support drawings (DWG) against the client's type sheet (PDF) and w
 
 ## Git
 
-These apply on every PC. This repo is on Windows, so global git settings from elsewhere don't reach it.
+These apply on every PC, in Windows and in WSL. A Windows clone gets no global git settings from Ubuntu, so the repo carries them.
 
 - Author is always `Abhinav Bankar` with the GitHub noreply email in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Never override it.
 - No AI credit anywhere: no co-author or session trailers, no "Generated with" lines, no emojis, no mention of AI or assistants in commits, PRs, branch names, READMEs or code comments. `.claude/settings.json` and `.claude/git-hooks/` back this up; don't rely on them.
@@ -57,4 +59,6 @@ A change to setup, structure or behaviour updates the matching doc and screensho
 - **UI:** symmetric, centred layouts with big controls, for laptops and desktops only. Check at 1366, 1536, 1920 and 2560 wide. Show a mockup before building a new screen, as a local file, never published.
 - **Writing in the UI:** plain words for an engineer, saying what happened and what to do next.
 - **Time estimates:** lead with minutes, then the breakdown.
+- **Design skill:** load `frontend-design` for a new screen, a redesign or mockups. Skip it for a button, label or spacing fix.
+- **Subagents:** set the model on every call, by importance: Sonnet for routine work, Opus for design checks and reviews, Fable for the most critical. They never read `data/`, the sample job or `tests/fixtures/`.
 - **Packaging:** don't rebuild the portable package unless asked.

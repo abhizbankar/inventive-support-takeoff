@@ -3,6 +3,7 @@
 Things learned the hard way in this repo. One line each, newest first: `- YYYY-MM-DD: what to do or avoid, and why`.
 Keep it under ~50 lines; merge or remove lines that no longer apply.
 
+- 2026-11-04: Mark `.claude/git-hooks/*` executable in git (`git update-index --chmod=+x`); Windows doesn't record it, and Linux git silently skips the hook.
 - 2026-11-04: Clone to a short path; `pip` hits the Windows path limit in a deep folder and fails with a misleading error.
 - 2026-11-04: Keep rules, hooks and identity in the repo: a Windows clone gets nothing from the Ubuntu setup's global config.
 - 2026-11-03: Compare `requirements.txt` with the last installed copy in `start.bat`; otherwise a pull with new packages runs on old ones.
