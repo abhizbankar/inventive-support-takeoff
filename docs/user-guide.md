@@ -4,7 +4,7 @@ The page is made for laptop and desktop screens.
 
 ## 1. Load the three files
 
-![The start page](images/01-start.png)
+![The start page](../Screenshots/01-start.png)
 
 1. **Type sheet.** Pick **Internal**, **External** or **Both**, then load the client's typical-support PDF. The tool reads every type on it once and remembers the sheet for next time.
 2. **Client list.** Load the client's Excel list of tag numbers and their types (columns such as Tag Number, Type, Sheet, Deck, Comments).
@@ -21,7 +21,7 @@ To remove a file, click the **×** next to its name. **Clear all** removes every
 
 ## 2. Read the results
 
-![Results](images/02-results.png)
+![Results](../Screenshots/02-results.png)
 
 The headline says how many tags were measured and how many need a look. The tiles above the table filter it: Matches, Type mismatch, Tags to check, No drawing, and so on.
 
@@ -42,7 +42,7 @@ If the drawings and the list don't belong together (for example, different proje
 
 ### A tag's detail
 
-![A tag's detail](images/03-tag-detail.png)
+![A tag's detail](../Screenshots/03-tag-detail.png)
 
 Click any row. A window shows:
 - the measured sides as dimension lines;
@@ -59,13 +59,13 @@ The **Tags to check** panel groups the held-back tags by type and reason, for ex
 
 ### Check and confirm
 
-![A group of tags to check](images/04-review-group.png)
+![A group of tags to check](../Screenshots/04-review-group.png)
 
 Every tag of the group is shown with its drawing and lengths, beside the type on the sheet. Untick any that look wrong, then **Confirm into the report**. **Mark as unique** takes a tag out of the count, now and in later checks.
 
 ### Mark the sides
 
-![Mark the sides](images/05-mark-the-sides.png)
+![Mark the sides](../Screenshots/05-mark-the-sides.png)
 
 The type sheet and the drawing side by side, one tag at a time:
 - **Click two points** on the drawing, then type the letter (A, B, C…) and press **Enter**. **Tab** switches between measuring across and up and down; **Esc** picks again. Each side gets its own colour, with its end points marked.
@@ -79,13 +79,13 @@ The type sheet and the drawing side by side, one tag at a time:
 
 ### Fixed by auto confirm
 
-![Fixed by auto confirm](images/06-auto-confirmed.png)
+![Fixed by auto confirm](../Screenshots/06-auto-confirmed.png)
 
 Tags confirmed with Confirm all are marked **Auto confirmed** and get their own tab. They are greyed out but still open: **Review it** (or a click on the drawing) opens the tag; Enter keeps it and moves to the next auto-confirmed tag. In the downloaded report, these tags are marked in the **FIXED IN REVIEW** column ("confirmed with Confirm all, not looked at one by one") and highlighted, so they can be checked later.
 
 ### Turn or mirror the sheet
 
-![The sheet turned to lie as the drawing does](images/07-sheet-turned.png)
+![The sheet turned to lie as the drawing does](../Screenshots/07-sheet-turned.png)
 
 When the sheet's picture lies differently from the drawing, use the buttons in the corner of any sheet picture: turn anticlockwise, turn clockwise, mirror left to right, flip upside down, and ✕ to go back. Only the structure moves; the writing is laid over it the right way up. The choice is kept for that sheet and type, and every picture of it follows, in every window.
 
@@ -97,7 +97,7 @@ Type the report name above the download buttons, then:
 
 ## The type sheets page
 
-![The type sheets page](images/08-type-sheets.png)
+![The type sheets page](../Screenshots/08-type-sheets.png)
 
 **View the types**, in the Type sheet panel, shows every type on the sheet as a card: its picture, its sides, its fittings, and whether the tool measures it automatically or it is done by hand, with the reason. **Both** puts the two sheets in facing columns by type number. Look-alike types, which a drawing can't tell apart, are named on each card.
 

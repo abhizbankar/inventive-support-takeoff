@@ -15,6 +15,7 @@ The repo is kept in WSL, but reading drawings needs Windows. See **Where it live
 
 - `support_takeoff/`: the app. `app.py` is the server, `static/` the pages, `tests/` the tests.
 - `tools/`: portable build, screenshots, batch evaluation.
+- `Screenshots/`: every screen, for the README and the user guide.
 - `docs/`: `ARCHITECTURE.md` (how it fits together), `DEVELOPMENT.md` (setup, running, testing), `decisions/` (why things are the way they are), `ROADMAP.md` (open work, read this before picking up a feature), `user-guide.md` (every screen).
 
 ## Rules the tool is built on
@@ -52,7 +53,7 @@ A change to setup, structure or behaviour updates the matching doc and screensho
 - `docs/ROADMAP.md`: remove what's finished, add what's found.
 - `docs/LESSONS.md`: something learned the hard way gets one dated line. Under 50 lines; merge or drop stale ones.
 - `docs/decisions/`: a significant decision gets a new numbered file. Never rewrite an old one.
-- `docs/images/`: retake a screenshot when its screen changes visibly.
+- `Screenshots/`: retake a screenshot when its screen changes visibly.
 
 ## How the user likes the work done
 

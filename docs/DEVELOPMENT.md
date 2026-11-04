@@ -127,7 +127,7 @@ For a change to the UI, check it in a real browser at 1366, 1536, 1920 and 2560 
 
 | Tool | Use |
 | --- | --- |
-| `tools/take_screenshots.py` | Retakes `docs/images` from a real check on a test copy on port 8799, with names redacted. Needs Playwright: `pip install playwright` in a separate environment |
+| `tools/take_screenshots.py` | Retakes `Screenshots/` from a real check on a test copy on port 8799, with names redacted. Needs Playwright: `pip install playwright` in a separate environment |
 | `tools/evaluate_batch.py` | Compares the tool with a hand-made report, type by type. Run after any change to reading or measuring |
 | `tools/build_portable.py` | Builds a self-contained zip for engineers. Not published yet; don't run it unless asked |
 

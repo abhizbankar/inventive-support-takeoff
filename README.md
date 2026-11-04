@@ -1,8 +1,8 @@
 # Inventive Support Take-off
 
-Measures pipe-support drawings against the client's type sheet, so engineers don't have to open every DWG by hand.
+Measures pipe-support drawings against the client's type sheet and writes the client report, so engineers don't have to open every DWG by hand.
 
-![The start page: type sheet, client list and drawings](docs/images/01-start.png)
+![The start page: type sheet, client list and drawings](Screenshots/01-start.png)
 
 Everything runs on your own PC. No drawing, sheet or list leaves it.
 
@@ -16,15 +16,29 @@ Everything runs on your own PC. No drawing, sheet or list leaves it.
 - Review held-back tags in a few clicks: confirm the values, or mark a side once and the tool measures the rest of that type the same way
 - Keep working through a revised type sheet with no code change, because every type is read from the PDF
 
-## What it looks like
+## How it works
+
+1. **Read the sheet.** The type sheet PDF says which types exist and, through its red arrows, between which edges each letter runs.
+2. **Read the drawings.** `accoreconsole.exe` lists each DWG's geometry from a temporary copy, so the original is never touched.
+3. **Match and measure.** Each drawing is matched to a type, and every length comes from the drawing itself.
+4. **Hold back what can't be proved.** Anything that differs from the sheet goes to review, with the reason in plain words.
+5. **Write the report.** The measured tags go into the client report, with a QC sheet and a commented copy of the client list.
+
+## Where it stands
+
+The goal is more than 300 supports in a few hours. By hand, an engineer does about 300 in a 9-hour shift. Of the 72 types on the two sheets, 51 are measured automatically and the other 21 go to manual work. Open work is in the [roadmap](docs/ROADMAP.md).
+
+## Screenshots
+
+All 8 screens are in [Screenshots/](Screenshots/). Client names and tags are redacted.
 
 | | |
 | --- | --- |
-| ![Results](docs/images/02-results.png) **Results.** How many tags were measured, which need a look, and the client report ready to download. | ![A tag's detail](docs/images/03-tag-detail.png) **A tag's detail.** The measured sides, the drawing with each side drawn on it, and the type on the sheet. |
-| ![Review a group](docs/images/04-review-group.png) **Tags to check.** The held-back tags of one type side by side, to confirm in one go. | ![Mark the sides](docs/images/05-mark-the-sides.png) **Mark the sides.** Click two points on the drawing and type the letter. Pointing at a letter lights it up on the sheet. |
-| ![Auto confirmed](docs/images/06-auto-confirmed.png) **Fixed by auto confirm.** Tags confirmed with *Confirm all* stay greyed in their own tab, to look over later. | ![Sheet turned](docs/images/07-sheet-turned.png) **Turn or mirror the sheet** to lie as the drawing does. The writing stays the right way up. |
+| ![Results](Screenshots/02-results.png) **Results.** How many tags were measured, which need a look, and the client report ready to download. | ![A tag's detail](Screenshots/03-tag-detail.png) **A tag's detail.** The measured sides, the drawing with each side drawn on it, and the type on the sheet. |
+| ![Review a group](Screenshots/04-review-group.png) **Tags to check.** The held-back tags of one type side by side, to confirm in one go. | ![Mark the sides](Screenshots/05-mark-the-sides.png) **Mark the sides.** Click two points on the drawing and type the letter. Pointing at a letter lights it up on the sheet. |
+| ![Auto confirmed](Screenshots/06-auto-confirmed.png) **Fixed by auto confirm.** Tags confirmed with *Confirm all* stay greyed in their own tab, to look over later. | ![Sheet turned](Screenshots/07-sheet-turned.png) **Turn or mirror the sheet** to lie as the drawing does. The writing stays the right way up. |
 
-![The type sheets page](docs/images/08-type-sheets.png)
+![The type sheets page](Screenshots/08-type-sheets.png)
 
 ## Tech stack
 
@@ -70,6 +84,7 @@ support_takeoff/
   static/                  the pages
   tests/
 tools/                     portable build, screenshots, batch evaluation
+Screenshots/               every screen, for this README and the user guide
 docs/                      user guide, architecture, development notes and decisions
 ```
 

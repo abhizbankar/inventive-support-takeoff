@@ -1,4 +1,4 @@
-"""Retakes the screenshots in docs/images from a real check, with names redacted.
+"""Retakes the screenshots in Screenshots/ from a real check, with names redacted.
 
 Start a test copy first, then run this with Playwright installed (it is not in requirements.txt):
 
@@ -19,7 +19,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-out = ROOT / "docs" / "images"
+out = ROOT / "Screenshots"
 xlsx = Path(sys.argv[1])
 dwgs = [d for folder in sys.argv[2:] for d in sorted(Path(folder).glob("*.dwg"))[:12]]
 BASE = "http://127.0.0.1:8799"
