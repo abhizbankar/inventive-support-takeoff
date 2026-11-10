@@ -24,7 +24,7 @@ Refresh the run-only export from the WSL clone after a pull. This leaves `data\`
 git archive main | tar -x -C /mnt/d/windows-forge/inventive-support-takeoff
 ```
 
-Sixteen tests run: 12 pass and 4 skip, because the sample job isn't there. The app starts with `SC_PORT=8799 .venv/bin/python -m support_takeoff --no-browser`, but it can't read a drawing. Reaching Windows `accoreconsole.exe` from WSL hasn't been tried. Run the rest of this page's commands in PowerShell on Windows.
+Seventeen tests run: 13 pass and 4 skip, because the sample job isn't there. The app starts with `SC_PORT=8799 .venv/bin/python -m support_takeoff --no-browser`, but it can't read a drawing. Reaching Windows `accoreconsole.exe` from WSL hasn't been tried. Run the rest of this page's commands in PowerShell on Windows.
 
 ## Setup
 
@@ -121,7 +121,7 @@ The same command as CI. There is no linter or type checker set up yet.
 - Tests: `.venv\Scripts\python -m unittest discover -s support_takeoff/tests -t .`
 - One test: `.venv\Scripts\python -m unittest support_takeoff.tests.test_docs -v`
 
-With the sample job the whole run takes about 2 minutes. Without it, 16 tests run in seconds and the 4 test files that need real files skip. CI runs on Windows without client data or TrueView, so it can't prove anything about real drawings: run the sample job before trusting a change to reading or measuring.
+With the sample job the whole run takes about 2 minutes. Without it, 17 tests run in seconds and the 4 test files that need real files skip. CI runs on Windows without client data or TrueView, so it can't prove anything about real drawings: run the sample job before trusting a change to reading or measuring.
 
 `tests/test_docs.py` fails on broken doc links, unused screenshots, undated lessons and misnumbered decisions.
 

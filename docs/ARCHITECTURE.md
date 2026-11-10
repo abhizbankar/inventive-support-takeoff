@@ -42,6 +42,7 @@ The type sheet PDF supplies only the instructions: which types exist, what each 
 | `/tag` | `tag.html`, `tag.js`, `tag.css`, `tagview.js` | One tag's detail in its own window |
 | `/review` | `review.html`, `review.js`, `review.css`, `mark.js`, `mark.css` | Check and confirm, Mark the sides, Fixed by auto confirm |
 | All | `zoom.js` | Zoom and pan, and turning or mirroring the sheet |
+| All | `oldbrowser.js` | Loaded first in each page's head. In a browser older than about Chrome or Edge 111, Firefox 113 or Safari 16.4 (tested with `color-mix()`, which all of them gained then), it hides the page and shows how to update instead, because the page's scripts and styles would half-work there. Plain ES5 and old CSS, so it runs in the browsers it is for. |
 
 ## Reading the drawings
 

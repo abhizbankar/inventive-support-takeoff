@@ -18,6 +18,16 @@ class StaticCacheTest(unittest.TestCase):
             self.assertEqual(res.status_code, 200, path)
             self.assertIn("no-cache", res.headers.get("cache-control", ""), path)
 
+    def test_every_page_checks_the_browser_first(self):
+        # oldbrowser.js must run before the page's own scripts, which old browsers can't run.
+        client = TestClient(app_module.app)
+        self.assertEqual(client.get("/static/oldbrowser.js").status_code, 200)
+        for path in ("/", "/review", "/tag", "/types"):
+            page = client.get(path).text
+            first = page.find("<script")
+            self.assertGreater(first, -1, path)
+            self.assertTrue(page.startswith('<script src="/static/oldbrowser.js">', first), path)
+
 
 if __name__ == "__main__":
     unittest.main()

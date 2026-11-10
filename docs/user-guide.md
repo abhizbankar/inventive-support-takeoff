@@ -101,6 +101,12 @@ Type the report name above the download buttons, then:
 
 **View the types**, in the Type sheet panel, shows every type on the sheet as a card: its picture, its sides, its fittings, and whether the tool measures it automatically or it is done by hand, with the reason. **Both** puts the two sheets in facing columns by type number. Look-alike types, which a drawing can't tell apart, are named on each card.
 
+## In an old browser
+
+![The notice in an old browser](../Screenshots/09-old-browser.png)
+
+In a browser older than about Chrome or Edge 111, Firefox 113 or Safari 16.4, every page shows this notice instead of the tool, with the steps to update the browser being used. Update it and reload the page. On a work computer, IT may need to do the update.
+
 ## When the client revises the type sheet
 
 Nothing about any type is built into the tool. Load the revised PDF, run the batch again (drawings are cached, so it takes seconds), and open **View the types** to see whether every letter of the revised types could be read. Types the tool can't read show "Can't read …", and their tags go to manual work.
