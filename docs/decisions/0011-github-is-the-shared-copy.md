@@ -6,7 +6,7 @@
 
 ## Decision
 
-The private GitHub repo `abhizbankar/inventive-support-takeoff` is the shared copy, and `main` is the working branch. Development happens in a clone on the development laptop. The personal laptop keeps a clone in WSL at `a path in WSL`, and a run-only export at `D:\windows-forge\inventive-support-takeoff`. The export has no `.git`, so nothing is ever committed from it.
+The GitHub repo `abhizbankar/inventive-support-takeoff` is the shared copy, and `main` is the working branch. Development happens in a clone on the development laptop. The personal laptop keeps a clone in WSL in WSL, and a run-only export at `D:\windows-forge\inventive-support-takeoff`. The export has no `.git`, so nothing is ever committed from it.
 
 This replaces where 0010 keeps the repo. `start.bat`, CRLF `*.bat` files, Windows CI and the rules in [0008](0008-repo-carries-its-own-rules.md) all stay.
 

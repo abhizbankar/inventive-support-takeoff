@@ -6,7 +6,7 @@
 
 ## Decision
 
-The repo's home is `~/forge/inventive-support-takeoff` in WSL. Storing, pushing, documentation and changes that need no drawings happen there. This replaces only where 0007 keeps the repo.
+The repo's home is a folder in WSL. Storing, pushing, documentation and changes that need no drawings happen there. This replaces only where 0007 keeps the repo.
 
 Anything that reads real drawings runs from a Windows clone. `start.bat`, CRLF `*.bat` files, Windows CI and the rules in [0008](0008-repo-carries-its-own-rules.md) all stay.
 
