@@ -137,7 +137,7 @@ For a change to the UI, check it in a real browser at 1366, 1536, 1920 and 2560 
 
 ## Publishing
 
-This is a private repo on GitHub. `main` is the working branch. Ask before every push. Commits made on a laptop with no signing key aren't signed ([why](decisions/0008-repo-carries-its-own-rules.md)).
+This is a repo on GitHub. `main` is the working branch. Ask before every push. Commits made on a laptop with no signing key aren't signed ([why](decisions/0008-repo-carries-its-own-rules.md)).
 
 ## Troubleshooting
 
