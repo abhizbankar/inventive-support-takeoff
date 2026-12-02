@@ -7,7 +7,7 @@ The private GitHub repo is the shared copy, and it reads drawings only on Window
 | Copy | Where | Use |
 | --- | --- | --- |
 | Development clone | A Windows folder on the development laptop, set up as below | Changes, commits, pushes, reading real drawings |
-| WSL clone | `a path in WSL` on the personal laptop | Keeping up to date with `git pull` |
+| WSL clone | a path in WSL on the personal laptop | Keeping up to date with `git pull` |
 | Run-only export | `D:\windows-forge\inventive-support-takeoff` on the personal laptop | Running the tool. It has no `.git`, so never commit from it |
 
 In WSL, from a fresh clone. The global git setup supplies the identity, signing and hooks:
